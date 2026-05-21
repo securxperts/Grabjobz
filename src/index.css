@@ -1,0 +1,341 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --sans: 'Inter', system-ui, -apple-system, sans-serif;
+  font-family: var(--sans);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  max-width: 100vw;
+  overflow-x: hidden;
+  position: relative;
+}
+
+body {
+  font-family: var(--sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: #ffffff;
+  color: #111827;
+}
+
+#root {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--sans);
+  margin: 0;
+  padding: 0;
+  color: inherit;
+}
+
+.title {
+  @apply font-inter font-bold ;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  @apply title;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  text-decoration: none;
+}
+
+/* ── Global scroll fade-in ── */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeOutDown {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  to {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+}
+
+.stat-item:hover {
+  transform: translateY(-5px) rotate(3deg) scale(1.1);
+}
+
+/* ── FAQ Icon Roll & Flip ── */
+.faq-icon-container {
+  transition: transform 0.6s cubic-bezier(0.68, -0.6, 0.32, 1.6);
+  transform-style: preserve-3d;
+}
+
+.faq-icon-container.is-open {
+  transform: rotate(180deg) rotateX(180deg);
+}
+
+/* Elements start invisible */
+.scroll-fade {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.55s ease, transform 0.55s ease;
+}
+
+/* Triggered when in viewport */
+.scroll-fade.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Staggered delays for sibling groups */
+.scroll-fade:nth-child(2) {
+  transition-delay: 0.08s;
+}
+
+.scroll-fade:nth-child(3) {
+  transition-delay: 0.16s;
+}
+
+.scroll-fade:nth-child(4) {
+  transition-delay: 0.24s;
+}
+
+.scroll-fade:nth-child(5) {
+  transition-delay: 0.32s;
+}
+
+.scroll-fade:nth-child(6) {
+  transition-delay: 0.40s;
+}
+
+@keyframes flipIn {
+  from {
+    opacity: 0;
+    transform: perspective(1000px) rotateX(-90deg) translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: perspective(1000px) rotateX(0deg) translateY(0);
+  }
+}
+
+.animate-flip-in {
+  opacity: 0;
+  backface-visibility: hidden;
+  transform-style: preserve-3d;
+}
+
+.section-visible .animate-flip-in {
+  animation: flipIn 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@keyframes flipSide {
+  0% {
+    transform: perspective(400px) rotateY(0deg);
+  }
+
+  50% {
+    transform: perspective(400px) rotateY(180deg);
+  }
+
+  100% {
+    transform: perspective(400px) rotateY(360deg);
+  }
+}
+
+.animate-flip-side {
+  animation: flipSide 3s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-slide-in-left {
+  opacity: 0;
+}
+
+.section-visible .animate-slide-in-left {
+  animation: slideInLeft 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+
+@keyframes slideRight {
+  from {
+    opacity: 0;
+    transform: translateX(-50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-slide-right {
+  animation: slideRight 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+@keyframes textSlide {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-text-slide {
+  opacity: 0;
+  transform-origin: bottom center;
+  backface-visibility: hidden;
+  transform-style: preserve-3d;
+}
+
+@keyframes flipDownUp {
+  from {
+    opacity: 0;
+    transform: perspective(800px) rotateX(90deg) translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: perspective(800px) rotateX(0deg) translateY(0);
+  }
+}
+
+/* Apply flip first then subtle text slide when the parent toggles visibility. */
+.card-visible .animate-text-slide {
+  animation: flipDownUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards,
+             textSlide 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.05s forwards;
+}
+
+/* Also support direct per-element restart via .in-view so animation restarts on each entrance */
+.animate-text-slide.in-view {
+  /* Continuous flip every 0.5s while visible, plus a single text slide to settle position */
+  animation: flipDownUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) infinite,
+             textSlide 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0s 1 forwards;
+}
+
+.card-visible .bar-fill {
+  width: var(--target-width) !important;
+}
+
+.card-visible .chart-fill {
+  height: var(--target-height) !important;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.8s ease-out forwards;
+}
+
+/* Prevent accidental horizontal scroll from absolutely positioned elements */
+html, body, #root {
+  overflow-x: hidden;
+}
+
+/* Hide scrollbars visually but keep scrolling functionality */
+/* Firefox */
+html, body, #root {
+  -ms-overflow-style: none; /* IE 10+ */
+  scrollbar-width: none; /* Firefox */
+}
+
+/* WebKit (Chrome, Safari) */
+::-webkit-scrollbar {
+  width: 0px;
+  height: 0px;
+}
+
+/* Optional: utility class to force-hide scrollbars on specific containers */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+/* Continuous slow right-to-left slide for companies list.
+   The list is allowed to wrap so all items remain visible without scrollbars.
+*/
+.companies-scroll {
+  will-change: transform;
+  animation: slide-left-slow 40s linear infinite;
+}
+.companies-scroll:hover {
+  animation-play-state: paused;
+}
+
+@keyframes slide-left-slow {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-10%); }
+}
+
+/* Marquee: seamless continuous right-to-left scroll using duplicated track */
+.marquee {
+  overflow: hidden;
+}
+.marquee-track {
+  display: inline-flex;
+  gap: 24px;
+  align-items: center;
+  white-space: nowrap;
+  will-change: transform;
+  animation: marquee-rtl 24s linear infinite;
+}
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+.marquee-track > li { flex: 0 0 auto; }
+
+@keyframes marquee-rtl {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
