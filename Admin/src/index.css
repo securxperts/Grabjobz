@@ -1,0 +1,94 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  font-family: sans-serif;
+  background-color: #0f172a;
+}
+
+* {
+  font-family: sans-serif !important;
+  font-weight: 500 !important;
+}
+
+th,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-weight: 600 !important;
+}
+
+/* Global Table Header & Data Styling overrides */
+thead tr, thead th {
+  background-color: #EBF3FE !important;
+  font-size: 13px !important;
+}
+
+td {
+  font-size: 12px !important;
+}
+
+/* Premium blue table borders */
+table, th, td {
+  border: 1.5px solid #B9D5FF !important;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  background-color: #0f172a;
+}
+
+/* Custom scrollbar to keep layout premium */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f8fafc;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+  border: 2px solid #f8fafc;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Premium Table Card Styles */
+.bg-white.border.border-slate-200.rounded-3xl.overflow-hidden {
+  background: #ffffff !important;
+  border: 1.5px solid #B9D5FF !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.015) !important;
+}
+
+table {
+  background: #ffffff !important;
+}
+
+tbody tr {
+  background-color: #ffffff !important;
+}
+
+tbody tr:nth-child(even) {
+  background-color: #F8FAFC !important;
+}
+
+tbody tr:hover {
+  background-color: #F1F5F9 !important;
+}
+
+td {
+  background: transparent !important;
+}
